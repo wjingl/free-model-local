@@ -6,28 +6,32 @@ on:
   pull_request:
   workflow_dispatch:
 
+# 四个插件都只声明支持 Windows 宿主：remote-workspace 靠 wsl.exe + WSL 里的 sshfs，
+# 另外三个也只是宿主 API 的纯 Node 桩，没有平台差异。CI 跟项目声明的平台保持一致，
+# 只跑 windows-latest，跑全部五套冒烟。
 jobs:
   smoke:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     strategy:
       fail-fast: false
       matrix:
         node: ['22.x', '24.x']
-    name: node ${{ matrix.node }}
+    name: smoke (node ${{ matrix.node }}, windows)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      # GitHub 的 windows runner 自带 WSL 但默认没有装发行版，这里装一个：
+      # 路径解析、发行版校验、sshfs 失败提示都要一个真实的 distro 才能验。
+      - name: install WSL distro
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          wsl --install --no-distribution --no-launch 2>&1 | Out-String
+          wsl --update 2>&1 | Out-String
+          wsl --install -d Ubuntu --no-launch 2>&1 | Out-String
+          wsl -l -v 2>&1 | Out-String
       # 仓库里没有 data/（凭据与账本不入库），冒烟套件会自己建临时数据目录。
-      # 五个套件都不需要账号、不需要 DSH 宿主，纯 Node 就能跑。
-      - name: plugin
-        run: node tools/smoke-dsh-plugin.mjs
-      - name: client
-        run: node tools/smoke-client.mjs
-      - name: session-queue
-        run: node tools/smoke-session-queue.mjs
-      - name: prompt-history
-        run: node tools/smoke-prompt-history.mjs
-      - name: remote-workspace
-        run: node tools/smoke-remote-workspace.mjs
+      - name: smoke
+        run: npm run smoke
