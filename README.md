@@ -8,6 +8,9 @@
 > 克隆后 `data/` 目录不存在是**正常的**：里面全是凭据、账号池与积分账本，被 `.gitignore` 排除，
 > 首次运行时由服务自己生成（`settings.json` 会自动带一个随机 `forwardKey`）。
 > 想验证装得对，先跑 `npm run smoke`（五个冒烟套件，不需要任何账号，也不联网）。
+>
+> 平台：**Windows**。远程配置靠 `wsl.exe` + WSL 里的 `sshfs`，其它平台没有这套东西；
+> 冒烟套件在 Linux/macOS 上会跳过依赖 WSL 的断言，照常跑完剩下的部分。
 
 把 TRAE、CodeBuddy（WorkBuddy 国内版）、MiniMax Code、OpenCode 四个工具的**你自己的账号**做成
 一个多账号积分池：每日自动签到领积分、按剩余积分自动选号，对外只暴露**一个本机假接口**
@@ -32,9 +35,12 @@ free-model-local/
 └── tools/
     ├── sync-opencode.mjs      ← 把假接口写进 OpenCode 模型配置（opencode.json）
     ├── install-dsh.mjs        ← 把 DSH 插件装进 ~/.dsh/profiles/desktop
-    ├── smoke-dsh-plugin.mjs   ← 用 stub ctx 冒烟测试插件全链路（拉起→整理→降链→卸载）
-    ├── smoke-client.mjs       ← 用假 React 跑设置页组件，抓引用错误与数据形状
-    └── smoke-dsh-adapter.mjs  ← 不开 DSH 直接冒烟测试协议翻译
+    ├── smoke-dsh-plugin.mjs      ← 用 stub ctx 冒烟测试插件全链路（拉起→整理→降链→卸载）
+    ├── smoke-client.mjs          ← 用假 React 跑设置页组件，抓引用错误与数据形状
+    ├── smoke-session-queue.mjs   ← 队列插件：排序、上限、续发握手
+    ├── smoke-prompt-history.mjs  ← 提示词历史：分会话隔离、迁移、日志回填
+    ├── smoke-remote-workspace.mjs ← 远程配置：路径解析、凭据托管、路由外壳、浏览器半体
+    └── smoke-dsh-adapter.mjs     ← 不开 DSH 直接冒烟测试协议翻译
 ```
 
 ## 快速上手（DSH 插件模式，推荐）
