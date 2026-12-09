@@ -291,7 +291,12 @@ console.log('\n▶ 路由：状态 / 保存 / 浏览 / 工作区 / 删除（凭�
     method: 'GET',
     url: `/dsh-remote/browse?target=${encodeURIComponent(localId)}`,
   })
-  assert.equal(browsed.body.path, fs.realpathSync(workspaceRoot))
+  // Windows 的临时目录常带 8.3 短名（RUNNER~1），而 realpath 返回长名，两边写法不同却
+  // 指向同一个目录；用 realpathSync.native 归一后再比，免得断言卡在写法差异上。
+  const canon = (p) => {
+    try { return fs.realpathSync.native(p).toLowerCase() } catch { return fs.realpathSync(p).toLowerCase() }
+  }
+  assert.equal(canon(browsed.body.path), canon(workspaceRoot))
   assert.ok(Array.isArray(browsed.body.entries))
 
   // 创建工作区（stub controller）
