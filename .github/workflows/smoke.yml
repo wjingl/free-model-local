@@ -18,8 +18,8 @@ jobs:
         node: ['22.x', '24.x']
     name: smoke (node ${{ matrix.node }}, windows)
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
       # GitHub 的 windows runner 自带 WSL 但默认没有装发行版，这里装一个：
