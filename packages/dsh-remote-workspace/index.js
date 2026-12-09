@@ -151,6 +151,9 @@ async function assertDistro(distro) {
   }
 }
 
+/** 形如 `D:\x` / `D:/x` 的 Windows 盘符绝对路径。 */
+const WIN_ABS = /^[A-Za-z]:[\\/]/;
+
 /**
  * The directory a target's workspace should open: the mount point for SSH, the
  * configured root for WSL, the configured folder for local.
@@ -165,9 +168,9 @@ function resolveRootPath(target, subpath) {
   // picked — the exact class of bug that is invisible until the user notices the
   // wrong directory in their new workspace.
   if (raw !== '') {
-    // Windows absolute path (D:... or D:/...): recognized on any host so a Windows
-    // path isn't silently re-joined under the target root on a Linux CI runner.
-    if (/^[A-Za-z]:[\/]/.test(raw)) return raw
+    // Windows 绝对路径（D:\... 或 D:/...）：在任何宿主上都认出来，
+    // 否则 Linux CI 上 path.isAbsolute 判 false，会被重拼到 root 下面。
+    if (WIN_ABS.test(raw)) return raw
     if (target.kind === 'local' && path.isAbsolute(raw)) return raw
     if (target.kind === 'wsl') {
       const distro = target.distro && target.distro !== '' ? target.distro : 'Ubuntu'
