@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "Free Model Local",
+    "description": "Runs the local free-model gateway in-process and shows account access, the real proxy candidate chain, and the live model catalog."
+  },
+  "panel": {
+    "title": "Free Model Local",
+    "summary": "Proxy: {chain} candidates · {accounts} accounts / {models} models"
+  }
+}

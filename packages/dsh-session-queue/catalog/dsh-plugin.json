@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/main/schemas/dsh-plugin-0.15.schema.json",
+  "manifestVersion": "0.15",
+  "id": "local.session.queue",
+  "name": "Session Queue",
+  "version": "0.2.1",
+  "description": "对话队列：待发队列持久化与拖拽排序、DSH 原生队列备份与崩溃续发、提示词历史。与模型插件解耦，可单独安装。",
+  "license": "MIT",
+  "facets": {
+    "host": {
+      "entry": "index.js",
+      "apiVersion": "v1alpha1"
+    }
+  },
+  "source": {
+    "repository": "https://github.com/wjingl/free-model-local",
+    "directory": "packages/dsh-session-queue"
+  }
+}

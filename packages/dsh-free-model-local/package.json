@@ -1,0 +1,49 @@
+{
+  "name": "dsh-free-model-local",
+  "version": "1.14.4",
+  "private": true,
+  "type": "module",
+  "description": "本地免费模型总代理：进程内启动网关，设置页展示账号接入、真实候选链路与模型目录；候选链覆盖渠道账号 / Kilo / 匿名车道。",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client/index.js",
+    "cordis.patch.yml",
+    "catalog/dsh-plugin.json",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "icon": "./icon.svg",
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "license": "MIT"
+}

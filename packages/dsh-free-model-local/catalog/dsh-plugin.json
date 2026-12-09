@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/main/schemas/dsh-plugin-0.15.schema.json",
+  "manifestVersion": "0.15",
+  "id": "local.free-model.dsh-free-model-local",
+  "name": "Free Model Local",
+  "version": "1.14.4",
+  "description": "进程内拉起本机 free-model-local 假接口；总代理候选链覆盖渠道账号 / Kilo / 匿名车道，设置详情页展示真实账号接入、候选链路与模型目录。",
+  "license": "MIT",
+  "facets": {
+    "host": {
+      "entry": "index.js",
+      "apiVersion": "v1alpha1"
+    }
+  },
+  "source": {
+    "repository": "https://github.com/wjingl/free-model-local",
+    "directory": "packages/dsh-free-model-local"
+  }
+}

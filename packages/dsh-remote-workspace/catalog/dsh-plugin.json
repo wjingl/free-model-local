@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/main/schemas/dsh-plugin-0.15.schema.json",
+  "manifestVersion": "0.15",
+  "id": "local.remote.workspace",
+  "name": "Remote Workspace",
+  "version": "0.2.0",
+  "description": "远程配置：一个侧边栏入口统一管理本地 / WSL / SSH 目标；SSH 目录经 WSL 内的 sshfs 挂载后由 \\\\wsl.localhost 暴露为真实宿主路径，因此「新建工作区」可以直接选中已配置目标里的文件夹。取代 dsh-ssh 与 dsh-wsl-tool。",
+  "license": "MIT",
+  "facets": {
+    "host": {
+      "entry": "index.js",
+      "apiVersion": "v1alpha1"
+    }
+  },
+  "source": {
+    "repository": "https://github.com/wjingl/free-model-local",
+    "directory": "packages/dsh-remote-workspace"
+  }
+}

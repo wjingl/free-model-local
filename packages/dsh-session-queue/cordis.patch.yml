@@ -1,0 +1,6 @@
+# cordis bundle 补丁：将本插件的 main 插入 DSH composition 树。
+# id 必须与 cordis entry id 一致；name 必须是裸包名。
+- insert:
+    - id: session-queue
+      name: 'dsh-session-queue'
+      config: {}

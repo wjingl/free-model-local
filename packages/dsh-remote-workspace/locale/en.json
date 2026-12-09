@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Remote Config",
+    "description": "Configure local / SSH / WSL targets in one place, mount a remote directory as a real Host path, and create workspaces from it."
+  }
+}

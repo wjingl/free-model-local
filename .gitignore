@@ -1,0 +1,32 @@
+# 私有数据：凭据、账号池、积分账本、签到记录 —— 全部不入库
+data/
+
+# 本机运行产物
+*.log
+node_modules/
+data-dir.txt
+reload-status.json
+
+# 临时探测脚本与抓包结果（本地调试用，不发布）
+tmp-*
+tmp*/
+.tmp/
+.screenshots/
+
+# 作者本地草稿：与本仓库无关的手册（勿发布）
+.tmp-plugin-authoring.md
+
+# 一次性调试探针（保留在本机，不入库）
+tools/_d4.mjs
+tools/_d5.mjs
+tools/_live.mjs
+tools/_live2.mjs
+tools/_probe-distros.mjs
+tools/_probe-rotation.mjs
+tools/_prof.mjs
+tools/_prof2.mjs
+tools/check-depth.mjs
+tools/checkin-proof.mjs
+tools/debug-sse.mjs
+tools/probe-lane.mjs
+tools/scheduler-drill.mjs

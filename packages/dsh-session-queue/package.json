@@ -1,0 +1,37 @@
+{
+  "name": "dsh-session-queue",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "description": "对话队列：待发队列持久化、拖拽排序、DSH 原生队列备份与崩溃续发、提示词历史。独立于模型插件，可单独安装。",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client/index.js",
+    "cordis.patch.yml",
+    "catalog/dsh-plugin.json",
+    "data-dir.txt"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "license": "MIT"
+}

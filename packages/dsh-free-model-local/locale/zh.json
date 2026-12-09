@@ -1,0 +1,10 @@
+{
+  "meta": {
+    "title": "本地免费模型（Free Model Local）",
+    "description": "在进程内启动本地免费模型中转，并展示账号接入状态、总代理真实候选链路与实时模型目录。"
+  },
+  "panel": {
+    "title": "本地免费模型",
+    "summary": "总代理链 {chain} 条候选 · {accounts} 个账号 / {models} 个模型"
+  }
+}

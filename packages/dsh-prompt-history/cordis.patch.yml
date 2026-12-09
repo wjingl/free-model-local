@@ -1,0 +1,8 @@
+# cordis bundle 补丁：将本插件的 main 插入 DSH composition 树。
+# id 必须与 cordis entry id 一致；name 必须是裸包名。
+# 提示词历史独立于会话队列与模型插件：dataDir 可选，缺省走 PROMPT_HISTORY_DATA
+# 或 FREE_MODEL_LOCAL_DATA，最后回落到产品根/data。
+- insert:
+    - id: prompt-history
+      name: 'dsh-prompt-history'
+      config: {}

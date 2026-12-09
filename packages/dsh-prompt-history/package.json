@@ -1,0 +1,37 @@
+{
+  "name": "dsh-prompt-history",
+  "version": "0.2.2",
+  "private": true,
+  "type": "module",
+  "description": "已发送提示词回顾：右侧栏独立栏目按对话列出说过的话（可上下滚动、点一条填回输入框），输入框按 ↑/↓ 逐条回填。记录由宿主订阅 session/event 按 sessionId 分桶落盘，支持从会话日志回填；独立于模型与队列插件，可单独安装。",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client/index.js",
+    "cordis.patch.yml",
+    "catalog/dsh-plugin.json",
+    "data-dir.txt"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "license": "MIT"
+}

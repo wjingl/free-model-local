@@ -1,0 +1,56 @@
+/*
+ * 本地控制台的增量样式（不重新打包 app.css 也能生效）。
+ * 只做观感与可读性：表头吸顶、行距收紧、数字等宽、卡片分隔更清晰。
+ * 不改布局结构、不改脚本，删掉 index.html 里的 <link> 即完全回退。
+ */
+
+:root {
+  --fml-console-gap: 0.55rem;
+}
+
+/* 长列表滚动时表头贴顶，模型/账号表不再丢列名 */
+main table thead th,
+main .table thead th,
+main [role='table'] thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  backdrop-filter: blur(6px);
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+/* 数字（积分、额度、延迟）用等宽数字对齐，扫读更快 */
+main table td,
+main .card dd,
+main .stat,
+main [data-role='credit'],
+main [data-role='credits'] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 表格密度：行高与内边距略收紧，一屏能多看到 2–3 行 */
+main table td,
+main table th {
+  padding-block: 0.4rem;
+}
+
+/* 卡片之间留一点呼吸，避免长页面糊成一片 */
+main > section,
+main > div > section {
+  margin-block: var(--fml-console-gap);
+}
+
+/* 空状态与提示不抢视觉 */
+main [data-empty='true'],
+main .empty {
+  opacity: 0.72;
+}
+
+/* 窄屏时表格允许横向滚动而不是压缩文字 */
+@media (max-width: 720px) {
+  main table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}

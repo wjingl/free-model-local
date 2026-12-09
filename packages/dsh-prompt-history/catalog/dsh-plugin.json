@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/main/schemas/dsh-plugin-0.15.schema.json",
+  "manifestVersion": "0.15",
+  "id": "local.prompt.history",
+  "name": "Prompt History",
+  "version": "0.2.2",
+  "description": "已发送提示词回顾：右侧栏独立栏目按对话隔离展示历史（可滚动、点选回填输入框），输入框 ↑/↓ 逐条回填。宿主订阅 session/event 按 sessionId 分桶落盘，支持会话日志回填。与模型、队列插件完全解耦。",
+  "license": "MIT",
+  "facets": {
+    "host": {
+      "entry": "index.js",
+      "apiVersion": "v1alpha1"
+    }
+  },
+  "source": {
+    "repository": "https://github.com/wjingl/free-model-local",
+    "directory": "packages/dsh-prompt-history"
+  }
+}

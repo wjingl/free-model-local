@@ -1,0 +1,42 @@
+{
+  "name": "dsh-remote-workspace",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "远程配置：一个侧边栏入口统一管理本地 / WSL / SSH 目标；SSH 目录经 WSL 内的 sshfs 挂载后由 \\\\wsl.localhost 暴露为真实宿主路径，因此「新建工作区」可以直接选中已配置目标里的文件夹。取代 dsh-ssh 与 dsh-wsl-tool。",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./catalog/dsh-plugin.json": "./catalog/dsh-plugin.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ]
+    }
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "catalog/dsh-plugin.json",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.2"
+  },
+  "license": "MIT"
+}

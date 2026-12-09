@@ -1,0 +1,30 @@
+{
+  "name": "free-model-local",
+  "version": "1.14.4",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wjingl/free-model-local.git"
+  },
+  "homepage": "https://github.com/wjingl/free-model-local#readme",
+  "bugs": {
+    "url": "https://github.com/wjingl/free-model-local/issues"
+  },
+  "type": "module",
+  "description": "本地私有免费模型中转：TRAE / CodeBuddy(WorkBuddy 国内版) / MiniMax / OpenCode 多账号自动签到 + 积分调度 + 单一假接口转发。改自 Ebony-Vinyl/dsh-our-free-model 的独立本地服务（MIT），已裁掉 EAC/公告/自更新，不依赖 DSH。",
+  "main": "core/packages/standalone/service.mjs",
+  "scripts": {
+    "start": "node core/packages/standalone/cli.mjs",
+    "sync:opencode": "node tools/sync-opencode.mjs",
+    "smoke:plugin": "node tools/smoke-dsh-plugin.mjs",
+    "smoke:client": "node tools/smoke-client.mjs",
+    "smoke:remote-workspace": "node tools/smoke-remote-workspace.mjs",
+    "smoke:session-queue": "node tools/smoke-session-queue.mjs",
+    "smoke:prompt-history": "node tools/smoke-prompt-history.mjs",
+    "smoke": "node tools/smoke-dsh-plugin.mjs && node tools/smoke-client.mjs && node tools/smoke-session-queue.mjs && node tools/smoke-prompt-history.mjs && node tools/smoke-remote-workspace.mjs"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "license": "MIT"
+}
